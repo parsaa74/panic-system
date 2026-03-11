@@ -1,0 +1,74 @@
+[Unit]
+# Panic Wipe System - Wipe Daemon Service
+# =========================================
+#
+# Systemd Service Unit für den Panic Wipe Daemon
+# Der Daemon überwacht den Status des Systems und reagiert auf
+# Auslöse-Signale (USB-Trigger, Keybindings, etc.)
+#
+# INSTALLATION AUF ECHTER HARDWARE:
+# 1. Kopieren Sie diese Datei nach:
+#    - User Service: ~/.config/systemd/user/wipe-daemon.service
+#    - System Service: /etc/systemd/system/wipe-daemon.service
+# 2. Für User-Service: systemctl --user daemon-reload
+# 3. Für System-Service: sudo systemctl daemon-reload
+# 4. Service aktivieren:
+#    - User: systemctl --user enable wipe-daemon.service
+#    - System: sudo systemctl enable wipe-daemon.service
+# 5. Service starten:
+#    - User: systemctl --user start wipe-daemon.service
+#    - System: sudo systemctl start wipe-daemon.service
+#
+# STATUS PRÜFEN:
+# - User: systemctl --user status wipe-daemon.service
+# - System: sudo systemctl status wipe-daemon.service
+#
+# LOGS ANSEHEN:
+# - User: journalctl --user -u wipe-daemon.service -f
+# - System: sudo journalctl -u wipe-daemon.service -f
+
+Description=Panic Wipe System - Background Daemon
+Documentation=https://github.com/panic-wipe/system
+After=graphical.target
+Wants=graphical.target
+
+[Service]
+# Pfad zum Panic System Basis-Verzeichnis
+Environment="PANIC_SYSTEM_HOME=/home/codespace/panic-system"
+
+# Arbeitsverzeichnis
+WorkingDirectory=/home/codespace/panic-system/bin
+
+# Auszuführendes Skript
+ExecStart=/home/codespace/panic-system/bin/wipe-daemon.sh
+
+# Neustart bei unerwartetem Beenden
+Restart=on-failure
+RestartSec=5
+
+# Sicherheitseinstellungen (System-Service)
+# Diese können für User-Services weggelassen werden
+# Type=forking
+# User=panicuser
+# Group=panicgroup
+
+# Ressourcen-Limits (optional)
+# MemoryMax=512M
+# CPUQuota=50%
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=wipe-daemon
+
+[Install]
+# WantedBy gibt an, wann der Service gestartet werden soll
+# multi-user.target = wenn das System im Multi-User-Modus ist
+# graphical.target = wenn die grafische Oberfläche geladen ist
+WantedBy=multi-user.target
+
+# Alternativ für grafische Sitzung:
+# WantedBy=graphical.target
+
+# Bei User-Services:
+# WantedBy=default.target

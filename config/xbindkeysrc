@@ -1,0 +1,75 @@
+# xbindkeysrc - Keybinding-Konfiguration für Panic Wipe System
+# =============================================================
+#
+# Diese Konfiguration definiert Tastenkombinationen die das
+# Panic-Wipe-System auslösen können.
+#
+# INSTALLATION AUF ECHTER HARDWARE:
+# 1. Installieren Sie xbindkeys: sudo apt install xbindkeys
+# 2. Kopieren Sie diese Datei nach ~/.xbindkeysrc
+# 3. Oder verwenden Sie den System-weiten Pfad: /etc/xbindkeysrc
+# 4. Starten Sie xbindkeys neu: killall xbindkeys && xbindkeys
+# 5. Fügen Sie xbindkeys zu Ihren Autostart-Programmen hinzu
+#
+# TIPP: xbindkeys -k zeigt die Keycodes im Detail
+#
+# WICHTIG: Diese Konfiguration erfordert X11 (nicht Wayland!)
+
+
+# ----- PANIC-TASTENKOMBINATIONEN -----
+
+# Variante 1: Strg+Alt+Entf (Klassische Panic-Taste)
+# Startet das Bestätigungs-Skript
+"xterm -T 'PANIC WIPE - CONFIRM' -e /home/codespace/panic-system/bin/confirm-wipe.sh"
+  Control+Alt + Delete
+
+# Variante 2: Strg+Alt+P (Alternative Panic-Taste)
+# Kleinere Wahrscheinlichkeit von versehentlicher Auslösung
+"xterm -T 'PANIC WIPE - CONFIRM' -e /home/codespace/panic-system/bin/confirm-wipe.sh"
+  Control+Alt + p
+
+# Variante 3: Strg+Alt+X (Eigene Panic-Taste)
+"xterm -T 'PANIC WIPE - CONFIRM' -e /home/codespace/panic-system/bin/confirm-wipe.sh"
+  Control+Alt + x
+
+# Variante 4: Panic-Button auf separatem Keypad
+# Funktioniert nur mit extended Keyboards
+"xterm -T 'PANIC WIPE - CONFIRM' -e /home/codespace/panic-system/bin/confirm-wipe.sh"
+  Mod2 + Mod4 + End
+
+
+# ----- STATUS-ABFRAGE -----
+
+# F12 + S = System-Status anzeigen (ungefährlich)
+# Zeigt ob das System scharf oder unscharf ist
+"xterm -T 'PANIC WIPE STATUS' -e /home/codespace/panic-system/bin/status.sh"
+  F12 + s
+
+
+# ----- DISARM (ENTSCHÄRFEN) -----
+
+# Strg+Alt+A = System disarmen (entschärfen)
+# Kann verwendet werden um das System sicher zu deaktivieren
+"xterm -T 'PANIC WIPE - DISARM' -e /home/codespace/panic-system/bin/disarm.sh"
+  Control + Alt + a
+
+
+# ============================================================
+# HINWEISE ZUR KONFIGURATION:
+# ============================================================
+#
+# - Die Reihenfolge der Regeln ist wichtig (erste Übereinstimmung gewinnt)
+# - Mod2 = NumLock, Mod4 = Super/Win-Taste
+# - Sie können auch maimakey verwenden für bessere Kontrolle
+# - Bei Verwendung von Wayland muss dies anders konfiguriert werden
+#   (z.B. mit swaync oder similar)
+#
+# PFAD-ANPASSUNG:
+# Ersetzen Sie /home/codespace/ durch Ihren tatsächlichen Installationspfad
+# Empfohlen für Produktion: /opt/panic-system/ oder /usr/local/panic-system/
+#
+# FENSTER-KONFIGURATION:
+# Die Verwendung von xterm ist nur ein Beispiel. Sie können auch:
+# - zenity für GUI-Dialoge
+# - notify-send für Desktop-Benachrichtigungen
+# - Direct Terminal Output (ohne -e und ohne xterm)
